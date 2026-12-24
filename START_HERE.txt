@@ -1,0 +1,15 @@
+MCA STUDY SAATHI - Pawan ke liye
+================================
+1. ZIP extract karo.
+2. public folder ke andar index.html Chrome me open karo.
+3. Subject select karo -> Answer suno -> Recall test -> Yaad ho gaya.
+4. Top-right P icon me Hindi voice, speed, repeat aur exam date set kar sakte ho.
+
+RECOMMENDED: VS Code me poora extracted folder kholo; terminal me:
+npm start
+http://localhost:5173 kholo.
+Node.js 22.12+ hona chahiye. npm install ki zaroorat nahi hai.
+
+Live Gemini AI optional hai: README.md me .env / Netlify steps diye hain.
+API key website me enter nahi karni. Sirf private access password website settings me.
+Live AI ke bina bhi notes, PDFs, voice tutor (device voices), recall aur progress kaam karte hain.

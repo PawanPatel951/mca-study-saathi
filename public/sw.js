@@ -1,0 +1,5 @@
+const CACHE='mca-study-saathi-v1';
+const ASSETS=['./','./index.html','./style.css','./app.js','./data/bank.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/hindi.ttf','./assets/hindi-bold.ttf','./assets/arduino.png','./assets/fuzzy.png','./assets/membership.png','./pdfs/all-subjects.pdf','./pdfs/data-structure.pdf'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mca-study-saathi-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/.netlify/')||r.headers.has('Range'))return;event.respondWith(caches.match(r).then(c=>c||fetch(r).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(r,copy))}return res}).catch(()=>r.mode==='navigate'?caches.match('./index.html'):Response.error())))});

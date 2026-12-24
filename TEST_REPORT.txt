@@ -1,0 +1,7 @@
+Validated:
+- All 178 solved questions, 48 practice questions, 3 DSA revision cards; original PDF bytes preserved.
+- Desktop Chromium (1440px) and mobile Chromium (390px): dashboard, navigation, selected question, search, bookmark, answered status, recall reveal, PDF library, settings, zero page errors.
+- Browser offline reload after service worker cache.
+- Voice flow with mocked device speech, Hindi voice selection, repeat twice; actual pronunciation/voice availability not tested in headless browser.
+- Gemini server auth, missing config, mocked successful reply, mocked quota failure and frontend mocked AI chat.
+- HTTP serves PDF, byte range, and refuses .env path; no real API requests/keys used.
